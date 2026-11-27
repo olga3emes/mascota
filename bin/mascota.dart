@@ -1,4 +1,5 @@
 import 'package:mascota/database/supabase_client.dart';
+import 'package:mascota/extensions/extensions.dart';
 import 'package:mascota/models/animal.dart';
 import 'package:mascota/models/ave.dart';
 import 'package:mascota/models/cliente.dart';
@@ -10,11 +11,11 @@ import 'package:mascota/models/pez.dart';
 import 'package:mascota/services/ventas_service.dart';
 
 void main() async {
-  final mascota = Mascota(3, 'Billy', 'Perro Salchicha', 1, 800.0, false);
+  final mascota = Mascota(3, 'Billy', 'Perro Salchicha', 1, 800.0, false,"Todas las vacunas al día");
   print(mascota);
   mascota.mostrarInformacion();
 
-  final alejandro = Cliente(1, 'Alejandro C.', 'ale@email.com');
+  final alejandro = Cliente(1, 'Alejandro C.', 'ale@email.com', null, null);
   print(alejandro);
 
   final aleCompraBilly = Pedido(1, alejandro, mascota, DateTime.now());
@@ -93,6 +94,18 @@ Map<String,int> games = {'GTAVI': 0, 'AnimalCrossing': 10,
 
   print(games.values.any((m) => m <=0));//true
   print(games.values.every((v)=> v >0));//false
+
+
+print(25.467.toEuro());
+
+print(mascota.precio.toEuro());
+
+
+print(DateTime.now());
+print(DateTime.now().formatSpanishDate());
+
+print(mascota.resumen());
+
 
   // var supabase = DatabaseConfig.client;
 

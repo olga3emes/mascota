@@ -7,6 +7,7 @@ class Mascota{
   int _edad;
   double _precio;
   bool _disponible;
+  String? _observaciones;
 
   Mascota(
     this._id,
@@ -15,6 +16,7 @@ class Mascota{
     this._edad, 
     this._precio, 
     this._disponible,
+    this._observaciones
   );
 
   Mascota.vacia(): 
@@ -23,7 +25,8 @@ class Mascota{
   _especie="",
   _edad=0,
   _precio=0.0,
-  _disponible=false;
+  _disponible=false,
+  _observaciones=null;
 
   int get id => _id;
   String get nombre => _nombre;
@@ -31,6 +34,7 @@ class Mascota{
   int get edad => _edad;
   double get precio => _precio;
   bool get disponible => _disponible;
+  String? get observaciones => _observaciones;
 
   set nombre (String valor){
     if(valor.isNotEmpty){
@@ -46,8 +50,8 @@ class Mascota{
 
   @override
   String toString() {
-    
-    return '$nombre ($especie)';
+    var obs= observaciones ?? "Sin observaciones";
+    return '$nombre ($especie) - $obs';
   }
 
 }
