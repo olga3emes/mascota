@@ -21,7 +21,7 @@ void main() async {
   final aleCompraBilly = Pedido(1, alejandro, mascota, DateTime.now());
   print(aleCompraBilly.fecha);
 
-  final vacia = Mascota.vacia();
+  final vacia = Mascota.vacia(23);
   print(vacia);
 
   final ventasService = VentasService();
